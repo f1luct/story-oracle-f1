@@ -92180,6 +92180,19 @@ function ensureWindowInView() {
 function fitFullscreen() {
     const el = win || document.getElementById('so-window');
     if (!el) return;
+    // TauriTavern 2.4+ 移动端由原生层把 WebView 缩到键盘上方，键盘已经扣掉了。这种宿主不用 JS 算几何，
+    // 交给 CSS 四边贴 0（.so-fs-native，与酒馆顶栏同样的 fixed 定位），清掉内联几何。
+    // __TAURITAVERN_HOST__ 是 2.4 才有的宿主身份。
+    const hostKind = window.__TAURITAVERN_HOST__ && window.__TAURITAVERN_HOST__.kind;
+    if (hostKind === 'mobile') {
+        el.classList.add('so-fs-native');
+        el.style.left = '';
+        el.style.top = '';
+        el.style.width = '';
+        el.style.height = '';
+        el.style.right = '';
+        return;
+    }
     const vv = window.visualViewport;
     const box = fullscreenBox({
         w: (vv && vv.width) || window.innerWidth,
@@ -92226,7 +92239,7 @@ function setFullscreen(on) {
         updateFullscreenBtn(true);
         fitFullscreen();                                       // 铺满可见视口
     } else {
-        el.classList.remove('so-fullscreen');
+        el.classList.remove('so-fullscreen', 'so-fs-native');
         updateFullscreenBtn(false);
         if (_soPreFsGeom) {                                    // 逐字还原进入前的内联样式（含"无 left/top、纯 CSS 定位"的默认态）
             el.style.left = _soPreFsGeom.left;
