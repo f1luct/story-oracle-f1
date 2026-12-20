@@ -1751,7 +1751,7 @@ const ENABLE_DB_BRIDGE = true;
 // false → 子勾选框不渲染 / 不绑定 / 不回填，dbBridgeStripEnabled() 恒 true（盘上存了 false 也剥），附时的抬头守卫不生效
 // ——出站字节与 1.83.0 逐字节相同。读点：dbBridgeStripEnabled · dbBridgeAfterCommandsFirst 守卫 · 参谋条模板 / bind /
 // loadSettingsIntoForm / dbBridgeRefreshHint。单测 db-bridge-keep.test.mjs。
-const ENABLE_DB_BRIDGE_KEEP = false;
+const ENABLE_DB_BRIDGE_KEEP = true;
 // 🧭 下一拍建议（1.87.0；社区插件「故事神谕 · 下一拍建议」v3.7.1 并入，原作者 GitHub yacovonebeswick-art，已授权）：
 // 序列引导进行中时，在主聊天最新一条 AI 回复下方挂一张小卡——「生成建议」→ 一次模型调用给出 4~7 条玩家下一句可以发的话
 // （3 条「我」+ 1~3 条在场角色 + 0~1 条「时间」；分镜 / 转场拍 0 条「我」），点一条就【追加】进 #send_textarea（绝不代发）。
